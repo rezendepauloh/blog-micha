@@ -1,0 +1,122 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    container_name: blog-micha-backend-dev
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: ${BACKEND_PORT:-1337}
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: ${CHOKIDAR_USEPOLLING:-false}
+    ports:
+      - "${BACKEND_PORT:-1337}:${BACKEND_PORT:-1337}"
+    volumes:
+      - ./backend:/app
+      - backend_node_modules:/app/node_modules
+      - backend_tmp:/app/.tmp
+      - backend_cache:/app/.cache
+      - backend_strapi:/app/.strapi
+      - ./backend/public/uploads:/app/public/uploads
+    profiles:
+      - dev
+      - backend
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    container_name: blog-micha-frontend-dev
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      HOSTNAME: 0.0.0.0
+      PORT: ${FRONTEND_PORT:-3000}
+      NEXT_TELEMETRY_DISABLED: "1"
+      WATCHPACK_POLLING: ${WATCHPACK_POLLING:-false}
+      NEXT_PUBLIC_STRAPI_URL: ${NEXT_PUBLIC_STRAPI_URL:-http://localhost:1337}
+      NEXT_PUBLIC_GRAPHQL_URL: ${NEXT_PUBLIC_GRAPHQL_URL:-http://localhost:1337/graphql}
+      GRAPHQL_URL: ${DOCKER_GRAPHQL_URL:-http://backend:1337/graphql}
+    ports:
+      - "${FRONTEND_PORT:-3000}:${FRONTEND_PORT:-3000}"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+      - frontend_next:/app/.next
+    command: npm run dev -- -H 0.0.0.0 -p ${FRONTEND_PORT:-3000}
+    profiles:
+      - dev
+      - frontend
+
+  storybook:
+    build:
+      context: ./frontend
+      target: dev
+    container_name: blog-micha-storybook
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "${STORYBOOK_PORT:-6006}:6006"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    command: npm run storybook -- --ci --no-open -h 0.0.0.0 -p 6006
+    profiles:
+      - storybook
+
+  backend-prod:
+    build:
+      context: ./backend
+      target: prod
+    container_name: blog-micha-backend-prod
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: ${BACKEND_PORT:-1337}
+      NODE_ENV: production
+    ports:
+      - "${BACKEND_PORT:-1337}:${BACKEND_PORT:-1337}"
+    volumes:
+      - backend_tmp:/app/.tmp
+      - ./backend/public/uploads:/app/public/uploads
+    profiles:
+      - prod
+
+  frontend-prod:
+    build:
+      context: ./frontend
+      target: prod
+      args:
+        NEXT_PUBLIC_STRAPI_URL: ${NEXT_PUBLIC_STRAPI_URL:-http://localhost:1337}
+        NEXT_PUBLIC_GRAPHQL_URL: ${NEXT_PUBLIC_GRAPHQL_URL:-http://localhost:1337/graphql}
+    container_name: blog-micha-frontend-prod
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: ${FRONTEND_PORT:-3000}
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_STRAPI_URL: ${NEXT_PUBLIC_STRAPI_URL:-http://localhost:1337}
+      NEXT_PUBLIC_GRAPHQL_URL: ${NEXT_PUBLIC_GRAPHQL_URL:-http://localhost:1337/graphql}
+      GRAPHQL_URL: ${DOCKER_GRAPHQL_URL_PROD:-http://backend-prod:1337/graphql}
+    ports:
+      - "${FRONTEND_PORT:-3000}:${FRONTEND_PORT:-3000}"
+    depends_on:
+      - backend-prod
+    profiles:
+      - prod
+
+volumes:
+  backend_node_modules:
+  backend_tmp:
+  backend_cache:
+  backend_strapi:
+  frontend_node_modules:
+  frontend_next:

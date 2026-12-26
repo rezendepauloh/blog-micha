@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+build
+coverage
+storybook-static
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+.git
+.DS_Store
+__snapshots__
+public/uploads/*

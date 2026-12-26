@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_menu_headers",
+  "info": {
+    "displayName": "Header",
+    "icon": "layout"
+  },
+  "options": {},
+  "attributes": {
+    "menuLink": {
+      "type": "component",
+      "repeatable": true,
+      "component": "menu.menu-link"
+    }
+  }
+}

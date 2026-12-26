@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_layout_footer_phones",
+  "info": {
+    "displayName": "Footer Phone",
+    "icon": "phone"
+  },
+  "options": {},
+  "attributes": {
+    "phone": {
+      "type": "string",
+      "required": true
+    },
+    "owner": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

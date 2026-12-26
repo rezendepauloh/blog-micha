@@ -1,0 +1,39 @@
+{
+  "name": "blog-micha-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Strapi 5 SQLite CMS backend for Blog da Micha",
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "develop": "strapi develop",
+    "dev": "strapi develop",
+    "start": "strapi start",
+    "build": "strapi build",
+    "strapi": "strapi",
+    "lint": "eslint config src tests --max-warnings=0",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@strapi/plugin-graphql": "5.68.0",
+    "@strapi/plugin-users-permissions": "5.68.0",
+    "@strapi/provider-upload-cloudinary": "5.68.0",
+    "@strapi/strapi": "5.68.0",
+    "better-sqlite3": "^13.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^16.0.0"
+  },
+  "strapi": {
+    "uuid": "b9f4e7e2-5b6a-4c3e-9a8d-7d2a1c3f4e5b"
+  },
+  "license": "MIT"
+}

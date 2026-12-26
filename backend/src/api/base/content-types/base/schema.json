@@ -1,0 +1,50 @@
+{
+  "kind": "singleType",
+  "collectionName": "bases",
+  "info": {
+    "singularName": "base",
+    "pluralName": "bases",
+    "displayName": "Base",
+    "description": "Global site configuration, header, and footer"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "blogName": {
+      "type": "string",
+      "required": true
+    },
+    "blogDescription": {
+      "type": "text"
+    },
+    "logoText": {
+      "type": "string"
+    },
+    "logoUrl": {
+      "type": "string",
+      "default": "/"
+    },
+    "logoNewTab": {
+      "type": "boolean",
+      "default": false
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "menu.header"
+    },
+    "footer": {
+      "type": "component",
+      "repeatable": false,
+      "component": "layout.footer"
+    }
+  }
+}

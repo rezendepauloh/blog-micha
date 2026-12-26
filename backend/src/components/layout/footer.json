@@ -1,0 +1,51 @@
+{
+  "collectionName": "components_layout_footers",
+  "info": {
+    "displayName": "Footer",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "street": {
+      "type": "string"
+    },
+    "number": {
+      "type": "integer"
+    },
+    "neighborhood": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "cep": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "footerMediaInstagram": {
+      "type": "component",
+      "repeatable": true,
+      "component": "layout.footer-media"
+    },
+    "footerMediaLinkedin": {
+      "type": "component",
+      "repeatable": true,
+      "component": "layout.footer-media"
+    },
+    "footerPhone": {
+      "type": "component",
+      "repeatable": true,
+      "component": "layout.footer-phone"
+    },
+    "footerEmail": {
+      "type": "component",
+      "repeatable": true,
+      "component": "layout.footer-email"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_home_carousel_items",
+  "info": {
+    "displayName": "Carousel Item",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "imgSrc": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imgAlt": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "paragraph": {
+      "type": "text"
+    }
+  }
+}

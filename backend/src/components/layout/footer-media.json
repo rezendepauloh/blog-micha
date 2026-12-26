@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_layout_footer_medias",
+  "info": {
+    "displayName": "Footer Media",
+    "icon": "globe"
+  },
+  "options": {},
+  "attributes": {
+    "user": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_home_specialties",
+  "info": {
+    "displayName": "Specialty",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "content": {
+      "type": "text"
+    },
+    "linkSpecialty": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.link-specialty"
+    }
+  }
+}

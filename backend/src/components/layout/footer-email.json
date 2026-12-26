@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_layout_footer_emails",
+  "info": {
+    "displayName": "Footer Email",
+    "icon": "envelop"
+  },
+  "options": {},
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true
+    }
+  }
+}
